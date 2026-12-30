@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+html, body {
+  overscroll-behavior: none;
+}
+
+body {
+  background: radial-gradient(120% 90% at 50% 0%, #241352 0%, #140833 45%, #0d0620 100%);
+  min-height: 100vh;
+}
+
+.font-display { font-family: var(--font-display), "Baloo 2", sans-serif; }
+.font-body { font-family: var(--font-body), "Nunito", sans-serif; }
+
+/* ---- componentes cartoon ---- */
+.toy {
+  border-radius: 1.4rem;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,.15);
+  backdrop-filter: blur(8px);
+}
+.toy-press {
+  transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255,255,255,.2);
+}
+.toy-press:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.4); }
+.toy-press:disabled { opacity: .5; filter: saturate(.4); }
+
+.text-pop {
+  text-shadow: 0 2px 0 rgba(0,0,0,.45), 0 0 18px rgba(255,255,255,.08);
+  letter-spacing: .02em;
+}
+
+/* ---- animações ---- */
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+.anim-floaty { animation: floaty 3.2s ease-in-out infinite; }
+
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+.anim-spin-slow { animation: spin-slow 14s linear infinite; }
+
+@keyframes shimmer { 0% { background-position: -200% 0 } 100% { background-position: 200% 0 } }
+.shimmer {
+  background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+@keyframes pulse-glow { 0%,100% { filter: drop-shadow(0 0 6px var(--glow, rgba(251,191,36,.5))) } 50% { filter: drop-shadow(0 0 22px var(--glow, rgba(251,191,36,.9))) } }
+.pulse-glow { animation: pulse-glow 1.8s ease-in-out infinite; }
+
+@keyframes lunge { 0% { transform: translate(0,0) } 40% { transform: translate(var(--lx, 0), var(--ly, -10px)) scale(1.08) } 100% { transform: translate(0,0) } }
+.anim-lunge { animation: lunge .28s ease-out; }
+
+@keyframes shake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-4px) } 75% { transform: translateX(4px) } }
+.anim-shake { animation: shake .25s ease-in-out; }
+
+@keyframes pop-in { 0% { transform: scale(.3); opacity: 0 } 70% { transform: scale(1.15) } 100% { transform: scale(1); opacity: 1 } }
+.anim-pop-in { animation: pop-in .35s cubic-bezier(.2,1.4,.4,1) both; }
+
+@keyframes rise-fade { 0% { transform: translateY(6px); opacity: 0 } 15% { opacity: 1 } 100% { transform: translateY(-46px); opacity: 0 } }
+.anim-rise-fade { animation: rise-fade 1s ease-out forwards; }
+
+@keyframes beam-spin { to { transform: translate(-50%,-50%) rotate(360deg) } }
+.summon-beam {
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(251,191,36,.5) 30deg, transparent 60deg, rgba(192,132,252,.5) 160deg, transparent 200deg, rgba(34,211,238,.4) 300deg, transparent 340deg);
+  animation: beam-spin 6s linear infinite;
+}
+
+@keyframes marquee { 0% { transform: translateX(0) } 100% { transform: translateX(-50%) } }
+.anim-marquee { animation: marquee 18s linear infinite; }
+
+@keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8) } 50% { opacity: 1; transform: scale(1.15) } }
+.anim-twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+
+@keyframes slot-dash { to { stroke-dashoffset: -24 } }
+.slot-dash { stroke-dasharray: 6 6; animation: slot-dash 1.2s linear infinite; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px }
+::-webkit-scrollbar-track { background: rgba(255,255,255,.04); border-radius: 8px }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 8px }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.3) }
